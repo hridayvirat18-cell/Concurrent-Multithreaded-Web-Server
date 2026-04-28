@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>C++ Multithreaded Web Server</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 0; background: #0b0f19; color: #e8eefc; }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px; }
+      .card { border: 1px solid #1c2743; background: rgba(255,255,255,0.03); border-radius: 16px; padding: 22px; }
+      h1 { margin: 0 0 10px; font-size: 28px; }
+      p { margin: 10px 0; line-height: 1.55; color: #b8c4e6; }
+      code { background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 8px; }
+      .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 16px; }
+      .pill { display: inline-block; border: 1px solid #2b3b66; padding: 6px 10px; border-radius: 999px; font-size: 13px; color: #cfe0ff; }
+      a { color: #9cc3ff; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <h1>Concurrent Multithreaded Web Server</h1>
+        <p>
+          Served by a custom C++ thread pool + POSIX sockets. Try fetching
+          <code>/</code> and <code>/404.html</code>.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <div class="pill">Thread Pool</div>
+            <p>Workers wait on a condition variable and process accepted sockets.</p>
+          </div>
+          <div class="card">
+            <div class="pill">HTTP Parsing</div>
+            <p>Parses request line + headers, supports <code>GET</code> only.</p>
+          </div>
+          <div class="card">
+            <div class="pill">Static Files</div>
+            <p>Serves files from <code>www/</code> with basic MIME detection.</p>
+          </div>
+        </div>
+        <p style="margin-top: 18px;">
+          Load test with <code>ab</code> or <code>wrk</code> as shown in the README.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
+
